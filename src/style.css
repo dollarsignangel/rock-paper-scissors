@@ -1,0 +1,14 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: black;
+  color: whitesmoke;
+  font-size: 30px;
+  text-align: center;
+}
+
+body {
+  padding: 20px;
+}
