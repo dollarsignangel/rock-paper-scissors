@@ -67,12 +67,10 @@ function playGame() {
     console.log(`Computer score: ${computerScore}`);
     console.log();
     round++;
-    if (humanScore === 3) {
-      return false;
-    } else if (computerScore === 3) {
-      return false;
-    } else {
+    if (humanScore === 3 || computerScore === 3) {
       return true;
+    } else {
+      return false;
     }
   }
 
@@ -82,7 +80,7 @@ function playGame() {
   let winner;
 
   for (let i = 0; i < 5; i++) {
-    if (!playRound()) {
+    if (playRound()) {
       break;
     }
   }
