@@ -1,16 +1,10 @@
+const choiceBtns = document.querySelectorAll('.choice-btn');
+const resultsDiv = document.querySelector('div.results');
+
 function getComputerChoice() {
-  const choicePool = ['Rock', 'Paper', 'Scissor'];
+  const choicePool = ['Rock', 'Paper', 'Scissors'];
   let choiceNumber = Math.floor(Math.random() * 3);
   let choice = choicePool[choiceNumber];
-  return choice;
-}
-
-function getHumanChoice() {
-  let choice;
-  while (!choice?.trim()) {
-    choice = prompt('Choice: ');
-  }
-  choice = choice.charAt(0).toUpperCase() + choice.slice(1).toLowerCase();
   return choice;
 }
 
@@ -55,23 +49,33 @@ function playGame() {
     }
   }
 
-  function playRound() {
-    const humanChoice = getHumanChoice();
-    const computerChoice = getComputerChoice();
-    console.log(`ROUND ${round}`);
-    console.log(`Human choice: ${humanChoice}`);
-    console.log(`Computer choice: ${computerChoice}`);
+  function playRound(humanChoice, computerChoice) {
+    resultsDiv.innerHTML = `<span style="color: red;">ROUND ${round}</span><br>`;
+    resultsDiv.innerHTML += `Human choice: ${humanChoice}<br>`;
+    resultsDiv.innerHTML += `Computer choice: ${computerChoice}<br>`;
     evalChoices(humanChoice, computerChoice);
-    console.log(`Winner of this round: ${winner}`);
-    console.log(`Human score: ${humanScore}`);
-    console.log(`Computer score: ${computerScore}`);
-    console.log();
+    resultsDiv.innerHTML += `<span style="color: green;">Winner of this round: ${winner}</span><br>`;
+    resultsDiv.innerHTML += `Human score: ${humanScore}<br>`;
+    resultsDiv.innerHTML += `Computer score: ${computerScore}<br>`;
     round++;
-    if (humanScore === 3 || computerScore === 3) {
-      return true;
-    } else {
-      return false;
+
+    if (humanScore === 5 || computerScore === 5) {
+      endGame();
     }
+  }
+
+  function endGame() {
+    // 1. Announce the final winner in your results div
+    if (humanScore === 5) {
+      resultsDiv.innerHTML += `<br><strong style="color: blue;">Human Wins the Game!</strong>`;
+    } else {
+      resultsDiv.innerHTML += `<br><strong style="color: blue;">Computer Wins the Game!</strong>`;
+    }
+
+    // 2. Disable the buttons so the user clearly sees the game is over
+    choiceBtns.forEach((btn) => {
+      btn.disabled = true;
+    });
   }
 
   let humanScore = 0;
@@ -79,19 +83,20 @@ function playGame() {
   let round = 1;
   let winner;
 
-  for (let i = 0; i < 5; i++) {
-    if (playRound()) {
-      break;
-    }
-  }
+  choiceBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const playerChoice = btn.dataset.choice;
+      playRound(playerChoice, getComputerChoice());
+    });
+  });
 
-  if (humanScore > computerScore) {
-    console.log(`Human Wins! Score: ${humanScore}`);
-  } else if (computerScore > humanScore) {
-    console.log(`Computer Wins! Score: ${computerScore}}`);
-  } else {
-    console.log('They draw!');
-  }
+  // if (humanScore > computerScore) {
+  //   console.log(`Human Wins! Score: ${humanScore}`);
+  // } else if (computerScore > humanScore) {
+  //   console.log(`Computer Wins! Score: ${computerScore}}`);
+  // } else {
+  //   console.log('They draw!');
+  // }
 }
 
 playGame();
