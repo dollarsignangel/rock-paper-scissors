@@ -89,14 +89,6 @@ function playGame() {
       playRound(playerChoice, getComputerChoice());
     });
   });
-
-  // if (humanScore > computerScore) {
-  //   console.log(`Human Wins! Score: ${humanScore}`);
-  // } else if (computerScore > humanScore) {
-  //   console.log(`Computer Wins! Score: ${computerScore}}`);
-  // } else {
-  //   console.log('They draw!');
-  // }
 }
 
 playGame();
